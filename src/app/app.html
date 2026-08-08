@@ -1,0 +1,66 @@
+<p-sidebar-layout>
+  <p-sidebar  id="app-menu" collapsible="icon" [(open)]="open">
+    <p-sidebar-spacer />
+    <p-sidebar-aside>
+      <p-sidebar-panel>
+        <p-sidebar-header>
+          <p-sidebar-menu>
+            <p-sidebar-menu-item>
+              <button pSidebarMenuButton type="button" (click)="profileMenu.toggle($event)">
+                <p-avatar [label]="profileInitials(profile())" size="normal" shape="circle" />
+                <span>{{profile()?.name}}</span>
+                <svg pIcon="chevron-down" [size]="24"></svg>
+              </button>
+
+              <p-menu #profileMenu [model]="profileMenuItems" [popup]="true" appendTo="body">
+                <ng-template pTemplate="item" let-item>
+                  <button class="profile-menu-item" type="button" (click)="item.command?.()">
+                    @if (item.initials) {
+                      <span class="profile-menu-avatar">{{ item.initials }}</span>
+                    }
+                    @if (item.icon) {
+                      <svg [pIcon]="item.icon" class="profile-menu-check" [size]="48"></svg>
+
+                    }
+                    <span>{{ item.label }}</span>
+                    @if (item.active) {
+                      <svg pIcon="check" class="profile-menu-check" [size]="25"></svg>
+                    }
+                  </button>
+                </ng-template>
+              </p-menu>
+
+            </p-sidebar-menu-item>
+          </p-sidebar-menu>
+
+        </p-sidebar-header>
+        <p-sidebar-content>
+          <p-sidebar-menu>
+
+            @for ( item of menuItems; track  item.id) {
+              <p-sidebar-menu-item>
+                <button pSidebarMenuButton type="button" >
+                  @if (item.icon) {
+                    <span [class]="item.icon"></span>
+                  }
+                  <span>{{ item.label }}</span>
+                </button>
+              </p-sidebar-menu-item>
+            }
+          </p-sidebar-menu>
+
+
+        </p-sidebar-content>
+        <p-sidebar-footer></p-sidebar-footer>
+      </p-sidebar-panel>
+    </p-sidebar-aside>
+  </p-sidebar>
+  <p-sidebar-main>
+    <div>
+      <button pButton pSidebarTrigger target="app-menu"  type="button"><svg pIcon="sidebar" [size]="20"></svg></button>
+
+    </div>
+    <!-- page content -->
+
+  </p-sidebar-main>
+</p-sidebar-layout>
