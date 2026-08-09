@@ -82,7 +82,7 @@ Not every feature needs every layer. Add abstraction when it provides a real ben
 What is the difference between `core`, `shared`, and `features` in an enterprise Angular application?
 
 ### Your answer
-_Write your answer here before reviewing the improved version._
+_core layer consist application infrastructure that has one responsibility for the app and shared consist reusable utility functions that can be used across the whole application but features is only around the business capabilities    ._
 
 ### Improved interview answer
 `core` contains application-wide infrastructure such as authentication, interceptors, guards, logging, and configuration. `shared` contains reusable, business-agnostic UI components, directives, pipes, and utilities. `features` contains business capabilities and keeps their pages, components, routes, models, and data-access logic together. Feature-based organization reduces coupling and makes a large application easier for multiple teams to maintain.
